@@ -32,11 +32,11 @@ function onCountDownload(){
 	{% partial 'template/no_info' %}
 {%else%}
 	<section>
-		<article> 
+		<article class="material">
 			<div class="alert alert-info">Будь ласка, використовуйте цей ідентифікатор, щоб цитувати або посилатися на цей матеріал: <code>{{identify}}</code></div>
 			<div class="card">
 				<div class="card-header">
-					<h6>{{Matherial.title_orig}}</h6>
+					<h1>{{Matherial.title_orig}}</h1>
 				</div>
 				<div class="card-body">
 					{% set col1 = "col-md-3 mb-1" %}

@@ -29,20 +29,20 @@ function onInit(){
 	{% partial 'template/no_info' %}
 {%else%}
 	<div class="card mt-3">
-		<div class="card-header text-center"><h6 class="text-center">{{Author.name}}</h6></div>
 		<div class="card-body">
-			<div class="row">
+			<div class="row g-4">
 				<div class="col-md-3">
-					<img src="{%if Author.photo.path%}{{Author.photo.path}}{%else%}{{"assets/images/nophoto.png"|theme}}{%endif%}" style="width:100%; max-width:250px">
+					<img class="author-photo" src="{%if Author.photo.path%}{{Author.photo.path}}{%else%}{{"assets/images/nophoto.png"|theme}}{%endif%}" alt="{{Author.name}}">
 				</div>
-				<div class="col-md-9">{{Author.description|raw}}</div>
+				<div class="col-md-9">
+					<h1 class="h4 mb-3">{{Author.name}}</h1>
+					<div class="author-desc">{{Author.description|raw}}</div>
+				</div>
 			</div>
 		</div>
-		<div class="card-footer">
-			<h6 class="text-center">{{"Матеріали автора"|_}}</h6>
-		</div>
-		<div class="card-body">
-			{% partial 'matherials' matherials = Matherial author_info=Author%}
-		</div>
+	</div>
+	<h2 class="h6 section-title">{{"Матеріали автора"|_}}<span>{{Matherial|length}}</span></h2>
+	<div class="card">
+		{% partial 'matherials' matherials = Matherial author_info=Author%}
 	</div>
 {%endif%}
