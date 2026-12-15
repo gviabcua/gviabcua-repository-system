@@ -1,13 +1,15 @@
-<?php namespace Winter\Translate\Classes;
+<?php
 
-use Cms\Classes\Page;
-use Cms\Classes\Theme;
+namespace Winter\Translate\Classes;
+
 use Cms\Classes\Layout;
+use Cms\Classes\Page;
 use Cms\Classes\Partial;
-use Winter\Translate\Models\Message;
-use Winter\Translate\Classes\Translator;
-use System\Models\MailTemplate;
+use Cms\Classes\Theme;
 use Event;
+use System\Models\MailTemplate;
+use Twig\Token;
+use Winter\Translate\Models\Message;
 
 /**
  * Theme scanner class
@@ -17,6 +19,11 @@ use Event;
  */
 class ThemeScanner
 {
+    /**
+     * Cached list of translatable filters
+     */
+    private static ?array $translatableFilters = null;
+
     /**
      * Helper method for scanForMessages()
      * @return void
@@ -63,6 +70,10 @@ class ThemeScanner
     public function scanThemeConfigForMessages()
     {
         $theme = Theme::getActiveTheme();
+        if (!$theme) {
+            return;
+        }
+
         $config = $theme->getConfigArray('translate');
 
         if (!count($config)) {
@@ -131,95 +142,77 @@ class ThemeScanner
     }
 
     /**
-     * Parse the known language tag types in to messages.
-     * @param  string $content
+     * Parse the known language tag types into messages.
+     * @param string $content
      * @return array
      */
-    protected function parseContent($content)
+    public function parseContent(?string $content): array
     {
-        $messages = [];
-        if ($content) {
-            $messages = array_merge($messages, $this->processStandardTags($content));
-        }
-
-        return $messages;
-    }
-
-    /**
-     * Get an array of standard language filter tags
-     * @return array
-     */
-    protected function getFilters()
-    {
-        return [
-            '_',
-            '__',
-            'transRaw',
-            'transRawPlural',
-            'localeUrl'
-        ];
-    }
-
-    /**
-     * Get an array of Twig tokens
-     * @param  string $string
-     * @return array
-     */
-    protected function findTwigTokensInString($string)
-    {
-        $loader = new \Twig\Loader\ArrayLoader();
-        $env = new \Twig\Environment($loader);
-        $source = new \Twig\Source($string, 'test');
-
-        try {
-            $stream = $env->tokenize($source);
-        }
-        catch (\Exception $e) {
+        if ($content === null) {
             return [];
         }
-
-        $tokens = [];
-        while (!$stream->isEOF()) {
-            $token = $stream->next();
-            $token->typeString = $token->typeToString($token->getType(), true);
-            $tokens[] = $token;
-        }
-        return $tokens;
+        return $this->processStandardTags($content);
     }
 
     /**
      * Searches for strings to be translated within a given Twig string
-     * @param  string $content
-     * @return array
+     *
+     * Looks for patterns like {{ 'string' | translatableFilter }} where 'translatableFilter' is a registered filter.
+     *
+     * @param string $content The Twig template content
+     * @return array List of translatable strings found
      */
-    protected function processStandardTags($content)
+    public function processStandardTags(string $content): array
     {
-        $tokens = $this->findTwigTokensInString($content);
+        // Early return for empty or whitespace-only content to avoid unnecessary processing
+        if (trim($content) === '') {
+            return [];
+        }
 
-        $translatable_strings = [];
-        $var_token_started = false;
-        for ($i = 0; $i < count($tokens); $i++) {
-            switch ($tokens[$i]->typeString) {
-                case 'VAR_START_TYPE':
-                    $var_token_started = true;
-                    continue 2;
-                case 'VAR_END_TYPE':
-                    $var_token_started = false;
-                    continue 2;
-            }
+        $arrayLoader = new \Twig\Loader\ArrayLoader();
+        $twigEnvironment = new \Twig\Environment($arrayLoader);
+        $source = new \Twig\Source($content, 'translator');
+
+        try {
+            $stream = $twigEnvironment->tokenize($source);
+        } catch (\Exception $exception) {
+            // If tokenization fails, log and return empty array
+            \Log::debug('ThemeScanner: Twig tokenization failed', ['error' => $exception->getMessage()]);
+            return [];
+        }
+
+        // Collect all tokens
+        $tokens = [];
+        while (! $stream->isEOF()) {
+            $tokens[] = $stream->next();
+        }
+
+        $totalTokens = count($tokens);
+        $translatableStrings = [];
+
+        // Fetch registered filters once for performance (cached statically)
+        if (self::$translatableFilters === null) {
+            self::$translatableFilters = array_keys(
+                \System\Classes\PluginManager::instance()
+                    ->findByIdentifier('Winter.Translate')
+                    ->registerMarkupTags()['filters']
+            );
+        }
+
+        // Iterate through tokens to find translatable strings
+        for ($i = 0; $i < $totalTokens; $i++) {
+            // Check for translatable string pattern: string | filter
             if (
-                $var_token_started
-                && $tokens[$i]->typeString === 'STRING_TYPE'
-                && $tokens[$i+1]->typeString === 'PUNCTUATION_TYPE'
-                && $tokens[$i+1]->getValue() === '|'
-                && $tokens[$i+2]->typeString === 'NAME_TYPE'
-                && in_array($tokens[$i+2]->getValue(), $this->getFilters())
+                $i + 2 < $totalTokens
+                && $tokens[$i]->test(Token::STRING_TYPE)
+                && $tokens[$i + 1]->test(Token::OPERATOR_TYPE, '|')
+                && $tokens[$i + 2]->test(Token::NAME_TYPE, self::$translatableFilters)
             ) {
-                $translatable_strings[] = stripslashes($tokens[$i]->getValue());
-                $i += 2;
+                $translatableStrings[] = $tokens[$i]->getValue();
+                $i += 2; // Skip the | and filter tokens
             }
         }
 
-        return $translatable_strings;
+        return $translatableStrings;
     }
 }

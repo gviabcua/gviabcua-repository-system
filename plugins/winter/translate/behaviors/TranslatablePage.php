@@ -1,4 +1,6 @@
-<?php namespace Winter\Translate\Behaviors;
+<?php
+
+namespace Winter\Translate\Behaviors;
 
 use App;
 use Winter\Translate\Classes\TranslatableBehavior;
@@ -21,7 +23,7 @@ class TranslatablePage extends TranslatableBehavior
     {
         parent::__construct($model);
 
-        $this->model->bindEvent('model.afterFetch', function() {
+        $this->model->bindEventOnce('model.afterFetch', function() {
             $this->translatableOriginals = $this->getModelAttributes();
 
             if (!App::runningInBackend()) {
@@ -76,7 +78,11 @@ class TranslatablePage extends TranslatableBehavior
 
             if ($locale != $this->translatableDefault) {
                 $translated = $this->getAttributeTranslated($attr, $locale);
-                $localeAttr = ($translated ?: $this->translatableUseFallback) ? $localeAttr : null;
+                if ($translated) {
+                    $localeAttr = $translated;
+                } elseif (!$this->translatableUseFallback) {
+                    $localeAttr = null;
+                }
             }
 
             $this->model[$attr] = $localeAttr;
@@ -128,8 +134,7 @@ class TranslatablePage extends TranslatableBehavior
         $localeAttr = sprintf('viewBag.locale%s.%s', ucfirst($key), $locale);
         if (!$value) {
             array_forget($this->model->attributes, $localeAttr);
-        }
-        else {
+        } else {
             array_set($this->model->attributes, $localeAttr, $value);
         }
     }

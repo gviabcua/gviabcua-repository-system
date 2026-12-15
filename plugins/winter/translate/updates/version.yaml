@@ -116,3 +116,44 @@
 "2.1.0":
     - "!!! Potential breaking change: Message codes are now MD5 hashed versions of the original string. See https://github.com/wintercms/wn-translate-plugin/pull/2"
     - v2.1.0/migrate_message_code.php
+"2.1.1": Added support for Winter CMS 1.2.
+"2.1.2":
+    - "Add Vietnamese translations"
+    - "Add composer replace config."
+    - "Add MultiLang capability to Winter.Sitemap."
+    - "Add addTranslatableAttributes() method to TranslatableBehavior."
+    - "Fix dynamically adding fields to non-existent tab."
+    - "Fix translations conflicting between nested fields and translatable root fields of the same name."
+"2.1.3": "Fixed issue with translatable models"
+"2.1.4": "Fixed issue with broken imports in the backend Locales controller."
+"2.1.5":
+    - "Add support for translatable nested forms"
+    - "Add validation for translated string"
+    - "Add setTranslatableUseFallback() / deprecate noFallbackLocale()"
+    - "Only extend cms page if cms module is enabled"
+    - "Prevent browser autofill for hidden locale inputs"
+    - "System MailTemplate model is now translatable"
+    - "Make fields using @context translatable"
+"2.1.6":
+    - "Improve ML button styling"
+    - "Fix TranslatableBehavior::lang method signature"
+"2.1.7":
+    - "Only set alternateLinks if more than one locale is used"
+    - "Cleanup after model is deleted"
+    - "Add missing french translations"
+"2.2.0":
+    - "Fix translating pages on Winter v1.2.7+"
+"2.2.1":
+    - "Add mlblocks"
+    - "Add mlurl formwidget"
+    - "Replace translateContext call with getAttributeTranslated"
+    - "Fix message scan (revert to regex, twig tokenizer is broken)"
+"2.3.0": "Make use of controller behavior default views present in Winter v1.2.8+."
+"2.3.1": "Add ability to copy content from one language to another to simplify the translation process"
+"2.3.2": "Refactor Message model with shared column definitions"
+"2.4.0":
+    - "Add machine translation on copy via Google Cloud Translation and DeepL providers"
+    - "Add a guided Translation Providers settings page for configuring provider API keys in the backend"
+    - "Move the copy-from action into the language selector and confirm before overwriting existing values"
+    - "Show per-locale translation status indicators on multilingual fields"
+    - "Auto-translate opted-in nested fields (translatable: true) inside repeater, nested form and blocks widgets"

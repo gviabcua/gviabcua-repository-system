@@ -1,10 +1,13 @@
-<?php namespace Winter\Translate\Models;
+<?php
 
-use Lang;
-use Cache;
-use Model;
-use Config;
+namespace Winter\Translate\Models;
+
+use App;
 use ApplicationException;
+use Cache;
+use Config;
+use Lang;
+use Model;
 use ValidationException;
 
 /**
@@ -26,6 +29,15 @@ class Locale extends Model
     public $rules = [
         'code' => 'required',
         'name' => 'required',
+    ];
+
+    /**
+     * @var array Attributes that are mass assignable
+     */
+    public $fillable = [
+        'code',
+        'name',
+        'is_enabled',
     ];
 
     public $timestamps = false;
@@ -55,6 +67,11 @@ class Locale extends Model
         if ($this->is_default) {
             $this->makeDefault();
         }
+    }
+
+    public function afterSave()
+    {
+        self::clearCache();
     }
 
     public function beforeDelete()
@@ -87,6 +104,9 @@ class Locale extends Model
 
         $this->newQuery()->where('id', $this->id)->update(['is_default' => true]);
         $this->newQuery()->where('id', '<>', $this->id)->update(['is_default' => false]);
+
+        self::$defaultLocale = null;
+        Cache::forget('winter.translate.defaultLocale');
     }
 
     /**
@@ -99,7 +119,13 @@ class Locale extends Model
             return self::$defaultLocale;
         }
 
-        if ($forceDefault = Config::get('winter.translate::forceDefaultLocale')) {
+        $forceDefault = Config::get('winter.translate::forceDefaultLocale');
+        if (!$forceDefault && !App::hasDatabase()) {
+            // If a database is not available, the default locale is always the app locale
+            $forceDefault = Config::get('app.locale');
+        }
+
+        if ($forceDefault) {
             $locale = new self;
             $locale->name = $locale->code = $forceDefault;
             $locale->is_default = $locale->is_enabled = true;
@@ -212,6 +238,8 @@ class Locale extends Model
      */
     public static function clearCache()
     {
+        self::$cacheListAvailable = null;
+        self::$cacheListEnabled = null;
         Cache::forget('winter.translate.locales');
         Cache::forget('winter.translate.defaultLocale');
     }

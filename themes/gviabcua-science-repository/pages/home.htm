@@ -27,7 +27,7 @@ function onInit(){
 
 	<div class="card text-center">
 		<div class="card-header">{{"Покажчик авторів (A-Z, А-Я)"|_}}</div>
-		<div class="card-body">
+		<div class="card-body chips">
 			{% for l in authors_letter%}
 				<a href="/authors/?letter={{l}}">{{l}}</a> &nbsp;
 			{%endfor%}
@@ -35,7 +35,7 @@ function onInit(){
 	</div>
 	<div class="card text-center">
 		<div class="card-header">{{"Покажчик по рокам"|_}}</div>
-		<div class="card-body">
+		<div class="card-body chips">
 			{% for year in years%}
 				<a href="/search?s_year={{year.year}}">{{year.year}}</a> &nbsp;
 			{%endfor%}

@@ -36,7 +36,7 @@ function onStart(){
 							<div class="card-header text-center"><b>{{letter|upper}}</b></div>
 							<div class="card-body">
 								{%for id, rec in letters%}
-									<a href="/search?&s_type={{id}}">{{rec.name}}</a> ({{rec.matherials_count}})<br>
+									<div class="index-item"><a href="/search?&s_type={{id}}">{{rec.name}}</a><span class="index-count">{{rec.matherials_count}}</span></div>
 								{%endfor%}
 							</div>
 						</div>

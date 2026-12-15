@@ -68,6 +68,24 @@ class TranslatableModelTest extends \Winter\Translate\Tests\TranslatePluginTestC
         $this->assertEquals('Australia', $obj->name);
     }
 
+    /**
+     * @since 2.1.5
+     */
+    public function testGetTranslationValueUseFallbackFalse()
+    {
+        $obj = CountryModel::first();
+
+        $this->assertEquals('Australia', $obj->name);
+
+        $obj->setTranslatableUseFallback(false)->translateContext('fr');
+        
+        $this->assertEquals(null, $obj->name);
+    }
+    
+    /**
+     * @deprecated 2.1.5
+     * @see testGetTranslationValueUseFallbackFalse()
+     */
     public function testGetTranslationValueNoFallback()
     {
         $obj = CountryModel::first();
@@ -197,5 +215,21 @@ class TranslatableModelTest extends \Winter\Translate\Tests\TranslatePluginTestC
         $obj->translateContext('fr');
         $this->assertEquals('Australie', $obj->name);
         $this->assertEquals(['a', 'b', 'c'], $obj->states);
+    }
+
+    public function testAddTranslatableAttributes()
+    {
+        $country = new CountryModel;
+        $country->translatable = [];
+        $country->addTranslatableAttributes('attr1');
+        $this->assertEquals($country->getTranslatableAttributes(), ['attr1']);
+
+        $country->translatable = [];
+        $country->addTranslatableAttributes('attr1', 'attr2');
+        $this->assertEquals($country->getTranslatableAttributes(), ['attr1', 'attr2']);
+
+        $country->translatable = [];
+        $country->addTranslatableAttributes(['attr1', 'attr2']);
+        $this->assertEquals($country->getTranslatableAttributes(), ['attr1', 'attr2']);
     }
 }

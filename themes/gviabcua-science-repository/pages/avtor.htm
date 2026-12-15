@@ -32,11 +32,19 @@ function onInit(){
 		<div class="card-body">
 			<div class="row g-4">
 				<div class="col-md-3">
-					<img class="author-photo" src="{%if Author.photo.path%}{{Author.photo.path}}{%else%}{{"assets/images/nophoto.png"|theme}}{%endif%}" alt="{{Author.name}}">
+					{%if Author.photo.path%}
+						<img class="author-photo" src="{{Author.photo.path}}" alt="{{Author.name}}">
+					{%else%}
+						<img class="author-photo author-nophoto" src="{{"assets/images/nophoto.png"|theme}}" alt="{{Author.name}}">
+					{%endif%}
 				</div>
 				<div class="col-md-9">
 					<h1 class="h4 mb-3">{{Author.name}}</h1>
-					<div class="author-desc">{{Author.description|raw}}</div>
+					{% if Author.description|length > 1%}
+						<div class="author-desc">{{Author.description|raw}}</div>
+					{%else%}
+						<div class="text-muted">{{"Інформація про автора відсутня"|_}}</div>
+					{%endif%}
 				</div>
 			</div>
 		</div>

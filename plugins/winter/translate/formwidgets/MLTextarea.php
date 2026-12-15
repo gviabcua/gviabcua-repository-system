@@ -1,7 +1,8 @@
-<?php namespace Winter\Translate\FormWidgets;
+<?php
+
+namespace Winter\Translate\FormWidgets;
 
 use Backend\Classes\FormWidgetBase;
-use Winter\Translate\Models\Locale;
 
 /**
  * ML Textarea
@@ -13,6 +14,7 @@ use Winter\Translate\Models\Locale;
 class MLTextarea extends FormWidgetBase
 {
     use \Winter\Translate\Traits\MLControl;
+    use \Winter\Translate\Traits\MLAutoTranslate;
 
     /**
      * {@inheritDoc}
@@ -41,8 +43,7 @@ class MLTextarea extends FormWidgetBase
 
         if ($this->isAvailable) {
             return $this->makePartial('mltextarea');
-        }
-        else {
+        } else {
             return $this->renderFallbackField();
         }
     }
@@ -62,6 +63,7 @@ class MLTextarea extends FormWidgetBase
     protected function loadAssets()
     {
         $this->loadLocaleAssets();
+        $this->addJs('js/mltextarea.js');
     }
 
 }

@@ -1,7 +1,8 @@
-<?php namespace Winter\Translate\FormWidgets;
+<?php
+
+namespace Winter\Translate\FormWidgets;
 
 use Backend\Classes\FormWidgetBase;
-use Winter\Translate\Models\Locale;
 
 /**
  * ML Text
@@ -13,6 +14,7 @@ use Winter\Translate\Models\Locale;
 class MLText extends FormWidgetBase
 {
     use \Winter\Translate\Traits\MLControl;
+    use \Winter\Translate\Traits\MLAutoTranslate;
 
     /**
      * {@inheritDoc}
@@ -36,8 +38,7 @@ class MLText extends FormWidgetBase
 
         if ($this->isAvailable) {
             return $this->makePartial('mltext');
-        }
-        else {
+        } else {
             return $this->renderFallbackField();
         }
     }
@@ -57,5 +58,6 @@ class MLText extends FormWidgetBase
     protected function loadAssets()
     {
         $this->loadLocaleAssets();
+        $this->addJs('js/mltext.js');
     }
 }

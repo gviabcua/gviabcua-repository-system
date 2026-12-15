@@ -11,6 +11,7 @@ return [
     | Related to https://github.com/rainlab/translate-plugin/issues/231
     |
     */
+
     'forceDefaultLocale' => env('TRANSLATE_FORCE_LOCALE', null),
 
     /*
@@ -21,6 +22,7 @@ return [
     | Specifies if the default locale be prefixed by the plugin.
     |
     */
+
     'prefixDefaultLocale' => env('TRANSLATE_PREFIX_LOCALE', true),
 
     /*
@@ -34,6 +36,7 @@ return [
     | For example, 43200 for 30 days or 525600 for one year.
     |
     */
+
     'cacheTimeout' => env('TRANSLATE_CACHE_TIMEOUT', 1440),
 
     /*
@@ -45,6 +48,53 @@ return [
     | (i.e. /en/original-route) when enabled.
     |
     */
+
     'disableLocalePrefixRoutes' => env('TRANSLATE_DISABLE_PREFIX_ROUTES', false),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Redirect Status Code
+    |--------------------------------------------------------------------------
+    |
+    | Specifies the HTTP status code to use for redirects.
+    | Default is 302 (Found).
+    |
+    */
+
+    'redirectStatus' => env('TRANSLATE_REDIRECT_STATUS', 302),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Auto Translation Providers
+    |--------------------------------------------------------------------------
+    |
+    | Configure the translation API services available to your application.
+    | You may define multiple providers; each provider will appear in the
+    | dropdown list when choosing a translation service.
+    |
+    | Each provider must include:
+    |   - class : a class implementing Winter\Translate\Providers\TranslationProvider
+    |             (extend AbstractTranslationProvider for batching/timeouts)
+    |   - url   : API endpoint
+    |   - key   : API key or authentication token
+    |
+    | A provider with an empty key is ignored in the UI, so a provider only
+    | appears once its key is configured (e.g. via the env vars below).
+    |
+    */
+
+    'providers' => [
+
+        'google' => [
+            'class' => \Winter\Translate\Providers\GoogleTranslateProvider::class,
+            'url'   => env('GOOGLE_TRANSLATE_URL', 'https://translation.googleapis.com/language/translate/v2'),
+            'key'   => env('GOOGLE_TRANSLATE_KEY', ''),
+        ],
+
+        'deepl' => [
+            'class' => \Winter\Translate\Providers\DeepLTranslateProvider::class,
+            'url'   => env('DEEPL_API_URL', 'https://api.deepl.com/v2/translate'),
+            'key'   => env('DEEPL_API_KEY', ''),
+        ],
+    ],
 ];

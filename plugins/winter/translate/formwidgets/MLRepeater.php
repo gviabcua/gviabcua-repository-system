@@ -1,10 +1,12 @@
-<?php namespace Winter\Translate\FormWidgets;
+<?php
 
-use Backend\FormWidgets\Repeater;
-use Winter\Translate\Models\Locale;
-use Winter\Storm\Html\Helper as HtmlHelper;
+namespace Winter\Translate\FormWidgets;
+
 use ApplicationException;
+use Backend\FormWidgets\Repeater;
 use Request;
+use Winter\Storm\Html\Helper as HtmlHelper;
+use Winter\Translate\Models\Locale;
 
 /**
  * ML Repeater
@@ -16,6 +18,7 @@ use Request;
 class MLRepeater extends Repeater
 {
     use \Winter\Translate\Traits\MLControl;
+    use \Winter\Translate\Traits\MLAutoTranslate;
 
     /**
      * {@inheritDoc}
@@ -102,6 +105,38 @@ class MLRepeater extends Repeater
         return parent::onAddItem();
     }
 
+    public function onCopyItemLocale()
+    {
+        $copyFromLocale = (string) post('_repeater_copy_locale');
+        $currentLocale = (string) post('_repeater_current_locale');
+        $provider = (string) post('_provider');
+
+        $copyFromValues = $this->getLocaleSaveDataAsArray($copyFromLocale);
+        if ($provider !== '' && !empty($copyFromValues)) {
+            $copyFromValues = $this->autoTranslateArray(
+                $copyFromValues,
+                $currentLocale,
+                $copyFromLocale,
+                $provider
+            );
+        }
+
+        $this->reprocessLocaleItems($copyFromValues);
+        foreach ($this->formWidgets as $key => $widget) {
+            $value = array_shift($copyFromValues);
+            if ($value) {
+                $widget->setFormValues($value);
+            }
+        }
+
+        $this->actAsParent();
+        $parentContent = parent::render();
+        $this->actAsParent(false);
+
+        return [
+            '#'.$this->getId('mlRepeater') => $parentContent,
+        ];
+    }
     public function onSwitchItemLocale()
     {
         if (!$locale = post('_repeater_locale')) {

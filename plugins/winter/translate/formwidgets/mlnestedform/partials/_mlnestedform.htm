@@ -1,0 +1,25 @@
+<!-- ML NestedForm -->
+<div
+    id="<?= $this->getId('mlControl') ?>"
+    data-control="mlnestedform"
+    data-default-locale="<?= e($defaultLocale->code) ?>"
+    data-switch-handler="<?= $this->getEventHandler('onSwitchItemLocale') ?>"
+    data-copy-handler="<?= $this->getEventHandler('onCopyItemLocale') ?>"
+    class="field-multilingual field-multilingual-nestedform dropdown <?= $this->usePanelStyles ? 'using-panel-styles' : '' ?>"
+    >
+
+    <div id="<?= $this->getId('mlNestedForm') ?>">
+        <?= $nestedform ?>
+    </div>
+
+    <input
+        type="hidden"
+        data-nestedform-active-locale
+        name="<?= $field->getName('RLTranslateNestedFormLocale') ?>"
+        value="<?= e($defaultLocale->code) ?>"
+    />
+
+    <?= $this->makeMLPartial('locale_selector') ?>
+
+    <?= $this->makeMLPartial('locale_values') ?>
+</div>

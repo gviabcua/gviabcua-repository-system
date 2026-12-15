@@ -1,4 +1,6 @@
-<?php namespace Winter\Translate\FormWidgets;
+<?php
+
+namespace Winter\Translate\FormWidgets;
 
 use Backend\FormWidgets\MarkdownEditor;
 use Winter\Translate\Models\Locale;
@@ -13,6 +15,7 @@ use Winter\Translate\Models\Locale;
 class MLMarkdownEditor extends MarkdownEditor
 {
     use \Winter\Translate\Traits\MLControl;
+    use \Winter\Translate\Traits\MLAutoTranslate;
 
     /**
      * {@inheritDoc}

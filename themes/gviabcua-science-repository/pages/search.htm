@@ -84,10 +84,10 @@ function onInit(){
 	<div class="card-body">
 		<form class="row">
 			<div class="col-md-12 mb-1">
-				<input class="form-control" name="s_search" placeholder="{{"Пошукова фраза"}}" value="{{s_search}}">
+				<input class="form-control form-control-sm" name="s_search" placeholder="{{"Пошукова фраза"}}" value="{{s_search}}">
 			</div>
 			<div class="col-md-4 mb-1">
-				<select class="form-select" name = "s_author">
+				<select class="form-select form-select-sm" name = "s_author">
 					<option value="-1">{{"Автор"|_}}</option>
 					{%for rec in authors%}
 						<option value="{{rec.id}}" {%if s_author == rec.id%}selected{%endif%}>{{rec.name}}</option>
@@ -95,7 +95,7 @@ function onInit(){
 				</select>
 			</div>
 			<div class="col-md-4 mb-1">
-				<select class="form-select" name = "s_collection">
+				<select class="form-select form-select-sm" name = "s_collection">
 					<option value="-1">{{"Колекція"|_}}</option>
 					{%for rec in collections%}
 						<option value="{{rec.id}}" {%if s_collection == rec.id%}selected{%endif%}>{{rec.collection}}</option>
@@ -103,7 +103,7 @@ function onInit(){
 				</select>
 			</div>
 			<div class="col-md-4 mb-1">
-				<select class="form-select" name = "s_theme">
+				<select class="form-select form-select-sm" name = "s_theme">
 					<option value="-1">{{"Тема"|_}}</option>
 					{%for rec in themes%}
 						<option value="{{rec.id}}" {%if s_theme == rec.id%}selected{%endif%}>{{rec.theme}}</option>
@@ -111,7 +111,7 @@ function onInit(){
 				</select>
 			</div>
 			<div class="col-md-4 mb-1">
-				<select class="form-select" name = "s_type">
+				<select class="form-select form-select-sm" name = "s_type">
 					<option value="-1">{{"Тип"|_}}</option>
 					{%for rec in types%}
 						<option value="{{rec.id}}" {%if s_type == rec.id%}selected{%endif%}>{{rec.type}}</option>
@@ -120,7 +120,7 @@ function onInit(){
 			</div>
 			
 			<div class="col-md-4 mb-1">
-				<select class="form-select" name = "s_year">
+				<select class="form-select form-select-sm" name = "s_year">
 					<option value="-1">{{"Рік"|_}}</option>
 					{%for rec in years%}
 						<option value="{{rec.year}}" {%if s_year == rec.year%}selected{%endif%}>{{rec.year}}</option>
@@ -134,8 +134,6 @@ function onInit(){
 				
 			</div>
 		</form>
-		
-		
 	</div>
 </div>
 

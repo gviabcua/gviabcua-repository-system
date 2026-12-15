@@ -42,26 +42,26 @@ function onCountDownload(){
 					{% set col1 = "col-md-3 mb-1" %}
 					{% set col2 = "col-md-9 mb-1" %}
 					
-					<div class="row">
+					<div class="row mb-1">
 						<div class="{{col1}}">{{"Назва оригінал"|_}}</div>
 						<div class="{{col2}}">{{Matherial.title_orig}}</div>
 					</div>
 					
 					{% if Matherial.title_eng%}
-						<div class="row">
+						<div class="row mb-1">
 							<div class="{{col1}}">{{"Назва англійською"|_}}</div>
 							<div class="{{col2}}">{{Matherial.title_eng}}</div>
 						</div>
 					{%endif%}
 					
 					{% if Matherial.year%}
-						<div class="row">
+						<div class="row mb-1">
 							<div class="{{col1}}">{{"Рік публікації"|_}}</div>
 							<div class="{{col2}}"><a href="/search?s_year={{Matherial.year}}">{{Matherial.year}}</a></div>
 						</div>
 					{%endif%}
 					
-					<div class="row">
+					<div class="row mb-1">
 						<div class="{{col1}}">{{"Автори / укладач(і)"|_}}</div>
 						<div class="{{col2}}">
 							{%for author in Matherial.authors%}
@@ -78,84 +78,84 @@ function onCountDownload(){
 					</div>
 					
 			    	{% if Matherial.bibliographic%}
-						<div class="row">
+						<div class="row mb-1">
 							<div class="{{col1}}">{{"Бібліографічний опис"|_}}</div>
 							<div class="{{col2}}">{{Matherial.bibliographic}}</div>
 						</div>
 					{%endif%}
 					
 					{% if Matherial.publisher%}
-						<div class="row">
+						<div class="row mb-1">
 							<div class="{{col1}}">{{"Видавець/Журнал/Газета/№"|_}}</div>
 							<div class="{{col2}}">{{Matherial.publisher}}</div>
 						</div>
 					{%endif%}
 					
 					{% if Matherial.description%}
-						<div class="row">
+						<div class="row mb-1">
 							<div class="{{col1}}">{{"Опис (реферат)"|_}}</div>
 							<div class="{{col2}}">{{Matherial.description|raw}}</div>
 						</div>
 					{%endif%}
 					
 					{% if Matherial.key_words%}
-						<div class="row">
+						<div class="row mb-1">
 							<div class="{{col1}}">{{"Ключові слова"|_}}</div>
 							<div class="{{col2}}">{{Matherial.key_words}}</div>
 						</div>
 					{%endif%}
 					
 					{% if Matherial.isbn%}
-						<div class="row">
+						<div class="row mb-1">
 							<div class="{{col1}}">ISBN</div>
 							<div class="{{col2}}">{{Matherial.isbn}}</div>
 						</div>
 					{%endif%}
 					
 					{% if Matherial.issn%}
-						<div class="row">
+						<div class="row mb-1">
 							<div class="{{col1}}">ISSN</div>
 							<div class="{{col2}}">{{Matherial.issn}}</div>
 						</div>
 					{%endif%}
 					
 					{% if Matherial.udc%}
-						<div class="row">
+						<div class="row mb-1">
 							<div class="{{col1}}">{{"УДК"|_}}</div>
 							<div class="{{col2}}">{{Matherial.udc}}</div>
 						</div>
 					{%endif%}
 
 					{% if Matherial.bbc%}
-						<div class="row">
+						<div class="row mb-1">
 							<div class="{{col1}}">{{"ББК"|_}}</div>
 							<div class="{{col2}}">{{Matherial.bbc}}</div>
 						</div>
 					{%endif%}
 					
 					{% if Matherial.doi%}
-						<div class="row">
+						<div class="row mb-1">
 							<div class="{{col1}}">DOI</div>
 							<div class="{{col2}}">{{Matherial.doi}}</div>
 						</div>
 					{%endif%}
 					
 					{% if Matherial.copyrights%}
-						<div class="row">
+						<div class="row mb-1">
 							<div class="{{col1}}">{{"Копірайти"|_}}</div>
 							<div class="{{col2}}">{% for c in Matherial.copyrights%}© {{c.copyright}}<br>{%endfor%}</div>
 						</div>
 					{%endif%}
 					
 					{% if Matherial.copyright_sign%}
-						<div class="row">
+						<div class="row mb-1">
 							<div class="{{col1}}">{{"Авторський знак"|_}}</div>
 							<div class="{{col2}}">{{Matherial.copyright_sign}}</div>
 						</div>
 					{%endif%}
 					
 					{% if Matherial.description_full%}
-						<div class="row">
+						<div class="row mb-1">
 							<div class="{{col1}}">{{"Опис"|_}}</div>
 							<div class="{{col2}}">{{Matherial.description_full}}</div>
 						</div>
@@ -163,7 +163,7 @@ function onCountDownload(){
 					
 
 					
-					<div class="row">
+					<div class="row mb-1">
 						<div class="{{col1}}">URI</div>
 						<div class="{{col2}}">{{identify}} (URI - Уніфікований ідентифікатор ресурсу)</div>
 					</div>
@@ -171,24 +171,24 @@ function onCountDownload(){
 					
 					
 					
-			    	<div class="row">
+			    	<div class="row mb-1">
 						<div class="{{col1}}">{{"Колекції"|_}}</div>
-						<div class="{{col2}}">{%for collection in Matherial.collections%}{{collection.collection}}<br>{%endfor%}</div>
+						<div class="{{col2}}">{%for collection in Matherial.collections%}<a href="/search?s_collection={{collection.id}}">{{collection.collection}}</a><br>{%endfor%}</div>
 					</div>
-			    	<div class="row">
+			    	<div class="row mb-1">
 						<div class="{{col1}}">{{"Тематика"|_}}</div>
-						<div class="{{col2}}">{%for theme in Matherial.themes%}{{theme.theme}}<br>{%endfor%}</div>
+						<div class="{{col2}}">{%for theme in Matherial.themes%}<a href="/search?s_theme={{theme.id}}">{{theme.theme}}</a><br>{%endfor%}</div>
 					</div>
-			    	<div class="row">
+			    	<div class="row mb-1">
 						<div class="{{col1}}">{{"Тип матеріалу"|_}}</div>
-						<div class="{{col2}}">{%for type in Matherial.types%}{{type.type}}<br>{%endfor%}</div>
+						<div class="{{col2}}">{%for type in Matherial.types%}<a href="/search?s_type={{type.id}}">{{type.type}}</a><br>{%endfor%}</div>
 					</div>
 					
-					<div class="row">
+					<div class="row mb-1">
 						<div class="{{col1}}">{{"Переглядів картки"|_}}</div>
 						<div class="{{col2}}">{{Matherial.views}}</div>
 					</div>
-					<div class="row">
+					<div class="row mb-1">
 						<div class="{{col1}}">{{"Завантажень/Переглядів матеріалів"|_}}</div>
 						<div class="{{col2}}">{{Matherial.downloads}}</div>
 					</div>
@@ -202,11 +202,11 @@ function onCountDownload(){
 							{{"Посилання на матеріал"|_}}
 						</div>
 						<div class="card-body">
-							<div class="row">
+							<div class="row mb-1">
 								<div class="{{col1}}">URL</div>
 								<div class="{{col2}}"><i class="bi bi-link-45deg"></i> {{Matherial.url}}</div>
 							</div>
-							<div class="row">
+							<div class="row mb-1">
 								<div class="{{col1}}">{{"Перегляд"|_}}</div>
 								<div class="{{col2}}"><a href="javascript:" onclick='onCountDownloadView("{{Matherial.url}}")'><i class="bi bi-eye"></i> {{"Переглянути"|_}}</a></div>
 							</div>

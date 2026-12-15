@@ -1,8 +1,10 @@
-<?php namespace Winter\Translate\FormWidgets;
+<?php
+
+namespace Winter\Translate\FormWidgets;
 
 use Backend\FormWidgets\MediaFinder;
-use Winter\Translate\Models\Locale;
 use System\Classes\MediaLibrary;
+use Winter\Translate\Models\Locale;
 
 /**
  * ML MediaFinder Form Widget
@@ -60,6 +62,7 @@ class MLMediaFinder extends MediaFinder
         parent::prepareVars();
         $this->prepareLocaleVars();
         // make root path of media files accessible
+        $this->vars['autoTranslatable'] = false;
         $this->vars['mediaPath'] = $this->mediaPath = MediaLibrary::url('/');
     }
 

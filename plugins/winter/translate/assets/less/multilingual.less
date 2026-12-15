@@ -1,132 +1,317 @@
 @import "../../../../../modules/backend/assets/less/core/boot.less";
 
 @multilingual-btn-color: #555555;
+@copy-btn-top-offset: 28px;
 
 .field-multilingual {
     position: relative;
 
-    .ml-btn {
-        background: transparent;
-        position: absolute;
-        color: lighten(@multilingual-btn-color, 15%);
-        text-transform: uppercase;
-        font-size: 11px;
-        letter-spacing: 1px;
-        width: 44px;
-        padding-right: 0;
-        .box-shadow(none);
-        text-shadow: none;
-        z-index: 2;
+    .form-control:focus {
+        z-index: 20;
 
-        &:hover {
-            color: @multilingual-btn-color;
+        // Hide the locale controls while the field is focused. Raising the input's
+        // z-index only covers them when the input is opaque; under the fancy form
+        // layout the input background is transparent, so they'd stay visible over the
+        // text. Hiding on focus works regardless of layout.
+        ~ .ml-dropdown {
+            display: none;
         }
     }
 
-    &.field-multilingual-text {
-        .form-control {
-            padding-right: 44px;
+    .ml-btn {
+        .multilingual-button-style();
+    }
+
+    .ml-dropdown {
+        position: absolute;
+        width: 42px;
+        top: 0;
+        right: 0;
+        // The wrapper spans the full field height; only its actual controls
+        // may capture clicks
+        pointer-events: none;
+
+        > .btn,
+        > .dropdown-menu {
+            pointer-events: auto;
         }
+    }
+    .dropdown.ml-dropdown.open > .dropdown-menu {
+        top: @copy-btn-top-offset;
+    }
+
+
+    // Repeater-specific override
+    &.field-multilingual-repeater,
+    &.field-multilingual-nestedform {
         .ml-btn {
-            right: 4px;
-            top: 50%;
-            margin-top: -44px;
-            height: 88px;
+            top: -36px;
+        }
+        .dropdown.ml-dropdown.open > .dropdown-menu {
+            top: -10px;
+        }
+    }
+
+
+    // media finder specific stuff
+    &.field-multilingual-mediafinder {
+
+        .dropdown.ml-dropdown.open > .dropdown-menu {
+            top: -10px;
+        }
+
+        .ml-btn {
+            top: -36px;
         }
     }
 
     &.field-multilingual-textarea {
         textarea {
-            // increase padding on the right so that the textarea content does not overlap with the language button
-            padding-right: 30px;
+            padding-right: 2rem;
         }
 
         .ml-btn {
-            right: 13px;
-            top: 5px;
-            width: 24px;
-            text-align: right;
-            padding-left: 4px;
+            border-bottom-right-radius: 0;
+            border-bottom-left-radius: .375rem;
         }
 
         .ml-dropdown-menu {
-            top: 39px;
-            right: 1px;
-        }
-    }
-
-    &.field-multilingual-richeditor {
-        .ml-btn {
-            top: 43px;
-            right: 25px;
-            text-align: right;
-        }
-
-        .ml-dropdown-menu {
-            top: 74px;
-            right: 12px;
+            top: @copy-btn-top-offset;
         }
     }
 
     &.field-multilingual-markdowneditor {
-        .ml-btn {
-            top: 43px;
-            right: 25px;
-            text-align: right;
+        .mode-tab .editor-write,
+        .mode-split .editor-preview {
+            padding-right: 2rem;
         }
 
-        .ml-dropdown-menu {
-            top: 74px !important;
-            right: 12px;
+        .editor-code {
+            padding-right: inherit;
         }
     }
 
-    &.field-multilingual-repeater {
+    &.field-multilingual-markdowneditor,
+    &.field-multilingual-richeditor {
         .ml-btn {
-            top: -27px;
-            right: 11px;
-            text-align: right;
+            height: 38px;
+        }
+        .dropdown.ml-dropdown.open > .dropdown-menu {
+            top: 37px;
+        }
+        .ml-btn {
+            border-radius: 0;
+            border-bottom-left-radius: .375rem;
         }
 
         .ml-dropdown-menu {
-            top: 0;
+            top: @copy-btn-top-offset;
+            right: 1px;
+        }
+    }
+
+    .loading-indicator {
+        z-index: 99;
+    }
+
+    &.field-multilingual-repeater,
+    &.field-multilingual-nestedform {
+        .ml-dropdown-menu {
+            top: calc(@copy-btn-top-offset - 20px );
             right: 0;
         }
+    }
 
-        &.is-empty {
-            padding-top: 5px;
-
-            .ml-btn {
-                top: -10px;
-                right: 5px;
-                text-align: right;
-            }
-
-            .ml-dropdown-menu {
-                top: 15px;
-                right: -7px;
-            }
-        }
+    // Untranslated marker: an amber dot on the locale button while any non-default
+    // locale is still empty. The .ml-btn is already absolutely positioned, so the
+    // ::after anchors to it without altering the button's position.
+    &.ml-has-untranslated .ml-btn::after {
+        content: "";
+        position: absolute;
+        top: 3px;
+        right: 3px;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #f59e0b;
+        box-shadow: 0 0 0 1px #fff;
+        pointer-events: none;
     }
 }
 
+// Translation method popup
+.ml-locale-flow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ml-locale-chip {
+    padding: 5px 12px;
+
+    color: @multilingual-btn-color;
+    background: #F8F6F3;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.ml-locale-arrow {
+    color: #9ca3af;
+    font-size: 15px;
+}
+
+.ml-provider-label {
+    display: block;
+    margin-bottom: 6px;
+
+    color: #374151;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+// Fancy layout overrides
 .fancy-layout {
     .form-tabless-fields .field-multilingual {
+        // The tabless header inputs are taller than a normal input and sit on the
+        // accent colour with white text. Fill that height and blend the control in
+        // (light text on a translucent frosted background) rather than floating it
+        // as a short, out-of-place pale box.
         .ml-btn {
-            color: rgba(255,255,255,.8);
+            height: 48px;
+
+            color: rgba(255, 255, 255, 0.85);
+            background-color: rgba(255, 255, 255, 0.15);
 
             &:hover {
-                color: rgba(255,255,255,1);
+                color: #fff;
+                background-color: rgba(255, 255, 255, 0.28);
             }
         }
     }
-    .field-multilingual-text input.form-control {
-        padding-right: 44px;
+}
+
+// Per-locale translation status dot shown against each locale in the switcher:
+// grey = default/source, green = translated, dashed = empty (falls back).
+.ml-locale-status {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 8px;
+    border-radius: 50%;
+    vertical-align: middle;
+    box-sizing: border-box;
+    background: transparent;
+    border: 1px solid #cbd5e1;
+
+    &.is-filled {
+        background: #22c55e;
+        border-color: #22c55e;
+    }
+
+    &.is-empty {
+        background: transparent;
+        border: 1px dashed #cbd5e1;
+    }
+
+    &.is-default {
+        background: #94a3b8;
+        border-color: #94a3b8;
     }
 }
 
-.help-block.before-field + .field-multilingual.field-multilingual-textarea {
-    .ml-btn {
-        top: -41px;
+// Trailing "copy from this locale" button on each row of the language selector.
+.ml-dropdown-menu {
+    li {
+        position: relative;
+    }
+
+    // Faintly highlight the locale currently being edited so it's obvious which
+    // one is active in the list. Descendant selectors are used throughout because
+    // the backend's dropdown widget rewraps the list (li.dropdown-container etc.),
+    // which breaks direct-child (> li > a) matching.
+    a.is-current-locale {
+        background-color: rgba(0, 0, 0, .05);
+        font-weight: 600;
+    }
+
+    // Leave room for the trailing copy button next to the locale name.
+    &.ml-dropdown-menu--with-copy a[data-switch-locale] {
+        padding-right: 44px;
+    }
+
+    // The copy button is a full-height hit area on the right of the row — the padding
+    // that sizes the tap target lives on the button itself (around the icon), not as
+    // dead space beside a small button.
+    .ml-locale-copy {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        right: 0;
+
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        padding: 0 14px;
+
+        border: 0;
+        background: transparent;
+        color: #9ca3af;
+        font-size: 14px;
+        line-height: 1;
+        cursor: pointer;
+        transition: background-color 150ms ease, color 150ms ease, opacity 150ms ease;
+
+        &::before {
+            margin: 0;
+        }
+
+        &:hover:not(:disabled) {
+            background: rgba(0, 0, 0, .06);
+            color: #374151;
+        }
+
+        &:disabled {
+            opacity: .2;
+            cursor: default;
+        }
+    }
+}
+
+.multilingual-button-style() {
+    z-index: 12;
+    position: absolute;
+    top: 1px;
+    bottom: 1px;
+    right: 1px;
+
+    width: auto;
+    min-width: 44px;
+    height: 36px;
+    white-space: nowrap;
+
+    color: lighten(@multilingual-btn-color, 15%);
+    background-color: #f8f6f3;
+    box-shadow: none;
+
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+
+    margin: 0 !important;
+    padding: 0 12px;
+
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+
+    transition: color 420ms ease;
+
+    &:hover {
+        color: @multilingual-btn-color;
     }
 }

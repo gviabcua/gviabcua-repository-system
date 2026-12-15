@@ -1,12 +1,14 @@
-<?php namespace Winter\Pages\Classes;
+<?php
 
-use ApplicationException;
+namespace Winter\Pages\Classes;
+
 use Cms\Classes\CmsCompoundObject;
 use Cms\Classes\CmsObject;
 use Cms\Classes\Theme;
-use Config;
-use Lang;
-use Session;
+use Illuminate\Support\Facades\Lang;
+use Illuminate\Support\Facades\Session;
+use Winter\Storm\Exception\ApplicationException;
+use Winter\Storm\Support\Facades\Config;
 
 class ObjectHelper
 {
@@ -60,14 +62,14 @@ class ObjectHelper
     /**
      * Converts line endings based on the system's configuration
      */
-    public static function convertLineEndings(string $markup): string
+    public static function convertLineEndings(?string $markup): string
     {
         if (Config::get('cms.convertLineEndings', false) === true) {
             $markup = str_replace("\r\n", "\n", $markup);
             $markup = str_replace("\r", "\n", $markup);
         }
 
-        return $markup;
+        return $markup ?? '';
     }
 
     /**
@@ -107,15 +109,17 @@ class ObjectHelper
     /**
      * Fills the provided Winter.Pages object with the provided data
      */
-    public static function fillObject(Theme $theme, string $type, string $path, array $data): CmsObject
+    public static function fillObject(Theme $theme, string $type, string $path, array $data, ?CmsObject $object = null): CmsObject
     {
         $objectData = [];
 
         // Get the object to fill
-        $path = trim($path);
-        $object = !empty($path)
-            ? static::loadObject($theme, $type, $path)
-            : static::createObject($theme, $type);
+        if (is_null($object)) {
+            $path = trim($path);
+            $object = !empty($path)
+                ? static::loadObject($theme, $type, $path)
+                : static::createObject($theme, $type);
+        }
 
         // Set page layout super early because it cascades to other elements
         if ($type === 'page' && ($layout = $data['viewBag']['layout'] ?? null)) {

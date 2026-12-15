@@ -1,13 +1,22 @@
-<?php namespace Winter\Translate\Models;
+<?php
+
+namespace Winter\Translate\Models;
 
 use Backend\Models\ImportModel;
 
 class MessageImport extends ImportModel
 {
-
     public $rules = [
         'code' => 'required'
     ];
+
+    /**
+     * Returns columns for import
+     */
+    public static function getColumns(): array
+    {
+        return Message::getColumns();
+    }
 
     /**
      * Import the message data from a csv with the following schema:
@@ -24,12 +33,10 @@ class MessageImport extends ImportModel
      * doesn't contain this code. As a result you can incrementally update the
      * messages by just adding the new codes and messages to the csv.
      *
-     * @param $results
-     * @param null $sessionKey
      */
     public function importData($results, $sessionKey = null)
     {
-        $codeName = MessageExport::CODE_COLUMN_NAME;
+        $codeName = Message::CODE_COLUMN_NAME;
         $defaultName = Message::DEFAULT_LOCALE;
 
         foreach ($results as $index => $result) {
@@ -49,7 +56,7 @@ class MessageImport extends ImportModel
                         $default = (isset($result[$defaultName]) && !empty($result[$defaultName])) ? $result[$defaultName] : $code;
                         $result[$defaultName] = $default;
                     }
-                    
+
                     // Prevent empty strings from being imported
                     foreach ($result as $key => $translation) {
                         if (empty($translation)) {

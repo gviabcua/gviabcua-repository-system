@@ -3,10 +3,11 @@
     <div class="form-control"><?= nl2br(e($field->value)) ?></div>
 <?php else: ?>
     <div
-        id="<?= $this->getId() ?>"
-        data-control="multilingual"
+        id="<?= $this->getId('mlControl') ?>"
+        data-control="mltextarea"
         data-default-locale="<?= $defaultLocale->code ?>"
         data-placeholder-field="#<?= $field->getId('placeholderField') ?>"
+        data-auto-translate-handler="<?= $this->getEventHandler('onAutoTranslate') ?>"
         class="field-multilingual field-multilingual-textarea dropdown">
 
         <textarea
@@ -17,16 +18,8 @@
             autocomplete="off"
             <?= $field->getAttributes() ?>><?= e($field->value) ?></textarea>
 
-        <button
-            class="btn btn-default ml-btn"
-            data-toggle="dropdown"
-            data-active-locale
-            type="button">
-        </button>
-
-        <?= $this->makeMLPartial('locale_values') ?>
-
         <?= $this->makeMLPartial('locale_selector') ?>
 
+        <?= $this->makeMLPartial('locale_values') ?>
     </div>
 <?php endif ?>

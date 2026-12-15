@@ -34,3 +34,7 @@ columns:
         label: 'gviabcua.repository::lang.files'
         type: partial
         searchable: false
+    year:
+        label: year
+        type: text
+        searchable: true

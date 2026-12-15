@@ -3,10 +3,11 @@
     <span class="form-control"><?= $field->value ? e($field->value) : '&nbsp;' ?></span>
 <?php else: ?>
     <div
-        id="<?= $this->getId() ?>"
-        data-control="multilingual"
+        id="<?= $this->getId('mlControl') ?>"
+        data-control="mltext"
         data-default-locale="<?= $defaultLocale->code ?>"
         data-placeholder-field="#<?= $field->getId('placeholderField') ?>"
+        data-auto-translate-handler="<?= $this->getEventHandler('onAutoTranslate') ?>"
         class="field-multilingual field-multilingual-text dropdown">
 
         <input
@@ -21,16 +22,9 @@
             <?= $field->getAttributes() ?>
         />
 
-        <button
-            class="btn btn-default ml-btn"
-            data-toggle="dropdown"
-            data-active-locale
-            type="button">
-        </button>
+        <?= $this->makeMLPartial('locale_selector') ?>
 
         <?= $this->makeMLPartial('locale_values') ?>
-
-        <?= $this->makeMLPartial('locale_selector') ?>
 
     </div>
 <?php endif ?>
